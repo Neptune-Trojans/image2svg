@@ -34,8 +34,10 @@ def annotate(image: np.ndarray, detection_results: list[DetectionResult]) -> np.
 
 def plot_detections(image: np.ndarray, detections: list[DetectionResult], save_name: str | None) -> None:
     annotated_image = annotate(image, detections)
-    plt.imshow(annotated_image)
+
     plt.axis('off')
     if save_name:
         plt.savefig(save_name, bbox_inches='tight')
+    else:
+        plt.imshow(annotated_image)
     plt.show()
