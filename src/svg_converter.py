@@ -115,15 +115,24 @@ class SVGConverter:
                     fill="none" stroke="{color}" stroke-width="3"
                     class="detection-box"/>''')
 
+            # Add ID badge (small circle with number at top-left of box)
+            badge_x = detection.box.xmin - 12
+            badge_y = detection.box.ymin - 12
+            svg_parts.append(f'''<circle cx="{detection.box.xmin}" cy="{detection.box.ymin}"
+                r="12" fill="{color}" class="detection-id-badge"/>''')
+            svg_parts.append(f'''<text x="{detection.box.xmin}" y="{detection.box.ymin}"
+                fill="white" font-size="12" font-weight="bold" text-anchor="middle"
+                dominant-baseline="middle" class="detection-id-text">{idx}</text>''')
+
             # Add label
             if include_labels:
                 label_text = f"{detection.label} ({detection.score:.2f})"
-                svg_parts.append(f'''<text x="{detection.box.xmin}" y="{detection.box.ymin - 5}"
+                svg_parts.append(f'''<text x="{detection.box.xmin}" y="{detection.box.ymin - 20}"
                     fill="{color}" font-size="16" font-weight="bold"
                     class="detection-label">{label_text}</text>''')
 
-            # Add title for tooltip
-            svg_parts.append(f'<title>{detection.label} - Score: {detection.score:.3f}</title>')
+            # Add title for tooltip with ID
+            svg_parts.append(f'<title>ID: {idx} | {detection.label} | Score: {detection.score:.3f}</title>')
 
             svg_parts.append('</g>')
 

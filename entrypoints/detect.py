@@ -26,10 +26,10 @@ def main():
     logger.info(f"Loading image from: {input_image_path}")
     image = cv2.imread(input_image_path)
     image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)  # Convert BGR to RGB
-    text = "a button."
+    text = "small round fabric shirt button with holes."
 
     logger.info(f"Running detection with prompt: '{text}'")
-    detections = detector.detect(image, text, threshold=0.3)
+    detections = detector.detect(image, text, threshold=0.25)
 
     logger.info(f"Found {len(detections)} objects:")
     for det in detections:
