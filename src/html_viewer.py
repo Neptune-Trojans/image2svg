@@ -137,6 +137,12 @@ class HTMLViewer:
                 box.style.display = 'none';
             }});
 
+            // Hide labels by default
+            const labels = document.querySelectorAll('.detection-label');
+            labels.forEach(label => {{
+                label.style.display = 'none';
+            }});
+
             detectionGroups.forEach((group, index) => {{
                 // Only add click handler to masks
                 const mask = group.querySelector('.detection-mask');
