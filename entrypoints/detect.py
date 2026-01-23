@@ -1,5 +1,5 @@
+import cv2
 import numpy as np
-from PIL import Image
 
 from src.detector import ObjectDetector
 from src.segmentor import MaskSegmentor
@@ -14,7 +14,8 @@ def main():
     input_image_path = '../data/buttons.jpeg'
     output_image_path = '../output/result.jpg'
 
-    image = Image.open(input_image_path)
+    image = cv2.imread(input_image_path)
+    image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)  # Convert BGR to RGB
     text = "a button."
 
     detections = detector.detect(image, text, threshold=0.3)

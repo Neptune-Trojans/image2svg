@@ -1,6 +1,5 @@
 import numpy as np
 import torch
-from PIL import Image
 from transformers import AutoModelForMaskGeneration, AutoProcessor
 
 from src.structures import DetectionResult
@@ -67,7 +66,7 @@ class MaskSegmentor:
 
     def segment(
         self,
-        img: Image.Image,
+        img: np.ndarray,
         detection_results: list[DetectionResult],
         polygon_refinement: bool = True
     ) -> list[DetectionResult]:

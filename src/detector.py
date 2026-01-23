@@ -1,9 +1,8 @@
+import numpy as np
 import torch
-from PIL import Image
 from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection
 
 from src.structures import DetectionResult, BoundingBox
-from src.visualization import plot_detections
 
 
 class ObjectDetector:
@@ -50,7 +49,7 @@ class ObjectDetector:
             for box, score, label in zip(boxes, scores, labels)
         ]
 
-    def detect(self, img: Image.Image, text_prompt: str, threshold: float = 0.3) -> list[DetectionResult]:
+    def detect(self, img: np.ndarray, text_prompt: str, threshold: float = 0.3) -> list[DetectionResult]:
         """
         Detect objects in an image based on text prompt.
 
@@ -71,7 +70,7 @@ class ObjectDetector:
             outputs,
             inputs.input_ids,
             threshold=threshold,
-            target_sizes=[img.size[::-1]]
+            target_sizes=[img.shape[:2]]
         )
 
         return self._convert_to_detection_results(results[0])
