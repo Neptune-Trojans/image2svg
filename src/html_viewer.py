@@ -131,6 +131,12 @@ class HTMLViewer:
         document.addEventListener('DOMContentLoaded', function() {{
             const detectionGroups = document.querySelectorAll('.detection-group');
 
+            // Hide boxes by default
+            const boxes = document.querySelectorAll('.detection-box');
+            boxes.forEach(box => {{
+                box.style.display = 'none';
+            }});
+
             detectionGroups.forEach((group, index) => {{
                 // Only add click handler to masks
                 const mask = group.querySelector('.detection-mask');
