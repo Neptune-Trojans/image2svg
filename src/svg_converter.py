@@ -124,14 +124,7 @@ class SVGConverter:
                 fill="white" font-size="12" font-weight="bold" text-anchor="middle"
                 dominant-baseline="middle" class="detection-id-text">{idx}</text>''')
 
-            # Add label
-            if include_labels:
-                label_text = f"{detection.label} ({detection.score:.2f})"
-                svg_parts.append(f'''<text x="{detection.box.xmin}" y="{detection.box.ymin - 20}"
-                    fill="{color}" font-size="16" font-weight="bold"
-                    class="detection-label">{label_text}</text>''')
-
-            # Add title for tooltip with ID
+            # Store label and score in data attributes for tooltip
             svg_parts.append(f'<title>ID: {idx} | {detection.label} | Score: {detection.score:.3f}</title>')
 
             svg_parts.append('</g>')

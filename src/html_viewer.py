@@ -114,7 +114,6 @@ class HTMLViewer:
         <div class="controls">
             <button onclick="toggleMasks()">Toggle Masks</button>
             <button onclick="toggleBoxes()">Toggle Boxes</button>
-            <button onclick="toggleLabels()">Toggle Labels</button>
             <button onclick="resetView()">Reset View</button>
         </div>
         <div class="svg-container" id="svg-container">
@@ -135,12 +134,6 @@ class HTMLViewer:
             const boxes = document.querySelectorAll('.detection-box');
             boxes.forEach(box => {{
                 box.style.display = 'none';
-            }});
-
-            // Hide labels by default
-            const labels = document.querySelectorAll('.detection-label');
-            labels.forEach(label => {{
-                label.style.display = 'none';
             }});
 
             detectionGroups.forEach((group, index) => {{
@@ -171,22 +164,14 @@ class HTMLViewer:
             activeDetection = group;
             group.classList.add('active');
 
-            // Extract detection info
-            const label = group.querySelector('.detection-label');
+            // Extract detection info from title element
             const bbox = group.querySelector('.detection-box');
             const titleElement = group.querySelector('title');
 
             let labelText = 'Unknown';
             let score = 'N/A';
 
-            if (label) {{
-                const text = label.textContent.trim();
-                const match = text.match(/(.+?)\\s*\\(([0-9.]+)\\)/);
-                if (match) {{
-                    labelText = match[1];
-                    score = match[2];
-                }}
-            }} else if (titleElement) {{
+            if (titleElement) {{
                 const titleMatch = titleElement.textContent.match(/ID: (\\d+) \\| (.+?) \\| Score: ([0-9.]+)/);
                 if (titleMatch) {{
                     labelText = titleMatch[2];
@@ -239,13 +224,6 @@ class HTMLViewer:
             const boxes = document.querySelectorAll('.detection-box');
             boxes.forEach(box => {{
                 box.style.display = box.style.display === 'none' ? 'block' : 'none';
-            }});
-        }}
-
-        function toggleLabels() {{
-            const labels = document.querySelectorAll('.detection-label');
-            labels.forEach(label => {{
-                label.style.display = label.style.display === 'none' ? 'block' : 'none';
             }});
         }}
 
