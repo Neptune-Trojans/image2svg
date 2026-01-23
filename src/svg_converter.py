@@ -112,7 +112,7 @@ class SVGConverter:
                     svg_parts.append(f'''<path d="{path_data}"
                         fill="{color}" fill-opacity="0.3"
                         stroke="{color}" stroke-width="2"
-                        class="detection-mask"/>''')
+                        class="detection-mask" pointer-events="none"/>''')
 
             # Add bounding box
             if include_boxes:
@@ -120,16 +120,16 @@ class SVGConverter:
                 svg_parts.append(f'''<rect x="{box.xmin}" y="{box.ymin}"
                     width="{box.xmax - box.xmin}" height="{box.ymax - box.ymin}"
                     fill="none" stroke="{color}" stroke-width="3"
-                    class="detection-box"/>''')
+                    class="detection-box" pointer-events="none"/>''')
 
             # Add ID badge (small circle with number at top-left of box)
             badge_x = detection.box.xmin - 12
             badge_y = detection.box.ymin - 12
             svg_parts.append(f'''<circle cx="{detection.box.xmin}" cy="{detection.box.ymin}"
-                r="12" fill="{color}" class="detection-id-badge"/>''')
+                r="12" fill="{color}" class="detection-id-badge" pointer-events="none"/>''')
             svg_parts.append(f'''<text x="{detection.box.xmin}" y="{detection.box.ymin}"
                 fill="white" font-size="12" font-weight="bold" text-anchor="middle"
-                dominant-baseline="middle" class="detection-id-text">{idx}</text>''')
+                dominant-baseline="middle" class="detection-id-text" pointer-events="none">{idx}</text>''')
 
             # Store label and score in data attributes for tooltip
             svg_parts.append(f'<title>ID: {idx} | {detection.label} | Score: {detection.score:.3f}</title>')

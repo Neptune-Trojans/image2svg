@@ -6,7 +6,8 @@ from src.detector import ObjectDetector
 from src.segmentor import MaskSegmentor
 from src.visualization import plot_detections
 from src.svg_converter import SVGConverter
-from src.html_viewer import create_html_viewer
+from src.html_viewer import HTMLViewer
+
 
 # Configure logging
 logging.basicConfig(
@@ -14,6 +15,7 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
 
 
 def main():
@@ -60,7 +62,7 @@ def main():
 
     # Create interactive HTML viewer
     logger.info("Creating interactive HTML viewer...")
-    create_html_viewer(svg_path, html_path, title="Object Detection Results")
+    HTMLViewer.create(svg_path, html_path, title="Object Detection Results")
     logger.info(f"HTML viewer saved to: {html_path}")
 
     logger.info("Processing complete!")

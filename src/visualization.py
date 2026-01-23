@@ -32,12 +32,19 @@ def annotate(image: np.ndarray, detection_results: list[DetectionResult]) -> np.
 
     return cv2.cvtColor(image_cv2, cv2.COLOR_BGR2RGB)
 
-def plot_detections(image: np.ndarray, detections: list[DetectionResult], save_name: str | None) -> None:
+def plot_detections(image: np.ndarray, detections: list[DetectionResult], save_name: str | None = None) -> None:
     annotated_image = annotate(image, detections)
 
-    plt.axis('off')
     if save_name:
-        plt.savefig(save_name, bbox_inches='tight')
-    else:
+        # Save directly without creating a plot window
+        plt.figure()
         plt.imshow(annotated_image)
-    plt.show()
+        plt.axis('off')
+        plt.savefig(save_name, bbox_inches='tight', pad_inches=0)
+        plt.close()
+    else:
+        # Display the plot
+        plt.figure()
+        plt.imshow(annotated_image)
+        plt.axis('off')
+        plt.show()
