@@ -5,6 +5,7 @@ import numpy as np
 from src.detector import ObjectDetector
 from src.segmentor import MaskSegmentor
 from src.visualization import plot_detections
+from src.svg_converter import SVGConverter, create_interactive_html
 
 # Configure logging
 logging.basicConfig(
@@ -39,6 +40,27 @@ def main():
 
     logger.info(f"Saving annotated image to: {output_image_path}")
     plot_detections(np.array(image), detections=detections, save_name=output_image_path)
+
+    # Export to SVG
+    logger.info("Generating interactive SVG...")
+    svg_path = '../output/result.svg'
+    html_path = '../output/result.html'
+
+    svg_converter = SVGConverter(image)
+    svg_converter.convert(
+        detections,
+        output_path=svg_path,
+        include_image=True,
+        include_masks=True,
+        include_boxes=True,
+        include_labels=True
+    )
+    logger.info(f"SVG saved to: {svg_path}")
+
+    # Create interactive HTML viewer
+    logger.info("Creating interactive HTML viewer...")
+    create_interactive_html(svg_path, html_path, title="Object Detection Results")
+    logger.info(f"HTML viewer saved to: {html_path}")
 
     logger.info("Processing complete!")
 
