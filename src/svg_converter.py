@@ -98,6 +98,13 @@ class SVGConverter:
 
             svg_parts.append(f'<g id="{group_id}" class="detection-group">')
 
+            # Add invisible clickable area (full bounding box)
+            box = detection.box
+            svg_parts.append(f'''<rect x="{box.xmin}" y="{box.ymin}"
+                width="{box.xmax - box.xmin}" height="{box.ymax - box.ymin}"
+                fill="transparent" stroke="none"
+                class="detection-clickable-area"/>''')
+
             # Add mask
             if include_masks and detection.mask is not None:
                 path_data = self._mask_to_svg_path(detection.mask)

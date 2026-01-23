@@ -93,7 +93,7 @@ class HTMLViewer:
             font-weight: bold;
             color: #4ECDC4;
         }}
-        .detection-mask {{
+        .detection-clickable-area {{
             cursor: pointer;
         }}
         .detection-group.active {{
@@ -136,11 +136,11 @@ class HTMLViewer:
             }});
 
             detectionGroups.forEach((group, index) => {{
-                // Only add click handler to masks
-                const mask = group.querySelector('.detection-mask');
-                if (mask) {{
-                    mask.style.cursor = 'pointer';
-                    mask.addEventListener('click', function(e) {{
+                // Add click handler to the invisible clickable area
+                const clickableArea = group.querySelector('.detection-clickable-area');
+                if (clickableArea) {{
+                    clickableArea.style.cursor = 'pointer';
+                    clickableArea.addEventListener('click', function(e) {{
                         e.stopPropagation();
                         showTooltip(group, index, e);
                     }});
