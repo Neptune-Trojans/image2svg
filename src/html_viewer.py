@@ -114,7 +114,6 @@ class HTMLViewer:
         <div class="controls">
             <button onclick="toggleMasks()">Toggle Masks</button>
             <button onclick="toggleBoxes()">Toggle Boxes</button>
-            <button onclick="resetView()">Reset View</button>
         </div>
         <div class="svg-container" id="svg-container">
             {svg_content}
@@ -225,10 +224,6 @@ class HTMLViewer:
             boxes.forEach(box => {{
                 box.style.display = box.style.display === 'none' ? 'block' : 'none';
             }});
-        }}
-
-        function resetView() {{
-            location.reload();
         }}
     </script>
 </body>
