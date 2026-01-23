@@ -93,7 +93,7 @@ class HTMLViewer:
             font-weight: bold;
             color: #4ECDC4;
         }}
-        .detection-group {{
+        .detection-mask {{
             cursor: pointer;
         }}
         .detection-group.active {{
@@ -102,6 +102,9 @@ class HTMLViewer:
         .detection-group.active .detection-box {{
             stroke-width: 5 !important;
             filter: drop-shadow(0 0 6px currentColor);
+        }}
+        .detection-group.active .detection-mask {{
+            fill-opacity: 0.6 !important;
         }}
     </style>
 </head>
@@ -129,12 +132,15 @@ class HTMLViewer:
             const detectionGroups = document.querySelectorAll('.detection-group');
 
             detectionGroups.forEach((group, index) => {{
-                group.style.cursor = 'pointer';
-
-                group.addEventListener('click', function(e) {{
-                    e.stopPropagation();
-                    showTooltip(group, index, e);
-                }});
+                // Only add click handler to masks
+                const mask = group.querySelector('.detection-mask');
+                if (mask) {{
+                    mask.style.cursor = 'pointer';
+                    mask.addEventListener('click', function(e) {{
+                        e.stopPropagation();
+                        showTooltip(group, index, e);
+                    }});
+                }}
             }});
 
             // Hide tooltip when clicking outside
