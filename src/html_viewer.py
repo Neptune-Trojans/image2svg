@@ -68,6 +68,40 @@ class HTMLViewer:
             border-radius: 4px;
             overflow: auto;
             background-color: #fafafa;
+            position: relative;
+        }}
+        .tooltip {{
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            max-width: 250px;
+        }}
+        .tooltip.visible {{
+            display: block;
+        }}
+        .tooltip-row {{
+            margin: 4px 0;
+        }}
+        .tooltip-label {{
+            font-weight: bold;
+            color: #4ECDC4;
+        }}
+        .detection-group {{
+            cursor: pointer;
+        }}
+        .detection-group.active {{
+            opacity: 1 !important;
+        }}
+        .detection-group.active .detection-box {{
+            stroke-width: 5 !important;
+            filter: drop-shadow(0 0 6px currentColor);
         }}
     </style>
 </head>
@@ -82,10 +116,99 @@ class HTMLViewer:
         </div>
         <div class="svg-container" id="svg-container">
             {svg_content}
+            <div class="tooltip" id="tooltip"></div>
         </div>
     </div>
 
     <script>
+        let activeDetection = null;
+        const tooltip = document.getElementById('tooltip');
+
+        // Initialize detection click handlers
+        document.addEventListener('DOMContentLoaded', function() {{
+            const detectionGroups = document.querySelectorAll('.detection-group');
+
+            detectionGroups.forEach((group, index) => {{
+                group.style.cursor = 'pointer';
+
+                group.addEventListener('click', function(e) {{
+                    e.stopPropagation();
+                    showTooltip(group, index, e);
+                }});
+            }});
+
+            // Hide tooltip when clicking outside
+            document.addEventListener('click', function() {{
+                hideTooltip();
+            }});
+        }});
+
+        function showTooltip(group, index, event) {{
+            // Remove previous active state
+            if (activeDetection) {{
+                activeDetection.classList.remove('active');
+            }}
+
+            // Set new active state
+            activeDetection = group;
+            group.classList.add('active');
+
+            // Extract detection info
+            const label = group.querySelector('.detection-label');
+            const bbox = group.querySelector('.detection-box');
+            const titleElement = group.querySelector('title');
+
+            let labelText = 'Unknown';
+            let score = 'N/A';
+
+            if (label) {{
+                const text = label.textContent.trim();
+                const match = text.match(/(.+?)\\s*\\(([0-9.]+)\\)/);
+                if (match) {{
+                    labelText = match[1];
+                    score = match[2];
+                }}
+            }} else if (titleElement) {{
+                const titleMatch = titleElement.textContent.match(/ID: (\\d+) \\| (.+?) \\| Score: ([0-9.]+)/);
+                if (titleMatch) {{
+                    labelText = titleMatch[2];
+                    score = titleMatch[3];
+                }}
+            }}
+
+            // Get bounding box info
+            const x = bbox ? Math.round(parseFloat(bbox.getAttribute('x'))) : 'N/A';
+            const y = bbox ? Math.round(parseFloat(bbox.getAttribute('y'))) : 'N/A';
+            const width = bbox ? Math.round(parseFloat(bbox.getAttribute('width'))) : 'N/A';
+            const height = bbox ? Math.round(parseFloat(bbox.getAttribute('height'))) : 'N/A';
+
+            // Build tooltip content
+            tooltip.innerHTML = `
+                <div class="tooltip-row"><span class="tooltip-label">ID:</span> ${{index}}</div>
+                <div class="tooltip-row"><span class="tooltip-label">Label:</span> ${{labelText}}</div>
+                <div class="tooltip-row"><span class="tooltip-label">Score:</span> ${{score}}</div>
+                <div class="tooltip-row"><span class="tooltip-label">Position:</span> (${{x}}, ${{y}})</div>
+                <div class="tooltip-row"><span class="tooltip-label">Size:</span> ${{width}} × ${{height}}</div>
+            `;
+
+            // Position tooltip near click
+            const containerRect = document.getElementById('svg-container').getBoundingClientRect();
+            const x_pos = event.clientX - containerRect.left + 15;
+            const y_pos = event.clientY - containerRect.top + 15;
+
+            tooltip.style.left = `${{x_pos}}px`;
+            tooltip.style.top = `${{y_pos}}px`;
+            tooltip.classList.add('visible');
+        }}
+
+        function hideTooltip() {{
+            tooltip.classList.remove('visible');
+            if (activeDetection) {{
+                activeDetection.classList.remove('active');
+                activeDetection = null;
+            }}
+        }}
+
         // Toggle functions
         function toggleMasks() {{
             const masks = document.querySelectorAll('.detection-mask');

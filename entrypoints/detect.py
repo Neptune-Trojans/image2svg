@@ -30,7 +30,7 @@ def main():
     text = "small round fabric shirt button with holes."
 
     logger.info(f"Running detection with prompt: '{text}'")
-    detections = detector.detect(image, text, threshold=0.25)
+    detections = detector.detect(image, text, threshold=0.30)
 
     logger.info(f"Found {len(detections)} objects:")
     for det in detections:
